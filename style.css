@@ -1,0 +1,112 @@
+/* Suhana Theme - Dark Cybersecurity Aesthetic */
+
+html {
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+}
+
+body {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* Scrollbar Styling */
+::-webkit-scrollbar {
+    width: 6px;
+}
+
+::-webkit-scrollbar-track {
+    background: #030014;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #2a2c3a;
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #00f2fe;
+}
+
+/* Glassmorphism Classes */
+.glass-nav {
+    background: rgba(3, 0, 20, 0.6);
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.7);
+}
+
+.glass-container {
+    background: rgba(255, 255, 255, 0.02);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+}
+
+.glow-card {
+    transition: all 0.4s ease;
+}
+
+.glow-card:hover {
+    box-shadow: inset 0 0 20px rgba(255, 255, 255, 0.05),
+                0 0 20px rgba(0, 242, 254, 0.1);
+    transform: translateY(-5px);
+}
+
+/* Education Timeline Gradient Line */
+.gradient-timeline {
+    border-image: linear-gradient(to bottom, #00f2fe, #e026ff) 1 100%;
+}
+
+/* Profile Dual Tone Glow */
+.profile-glow::before {
+    content: "";
+    position: absolute;
+    inset: -4px;
+    background: linear-gradient(135deg, #00f2fe, #e026ff, #00f2fe);
+    border-radius: 50%;
+    z-index: 10;
+    transition: all 0.5s ease;
+    animation: spinGlow 4s linear infinite;
+    filter: blur(8px);
+    opacity: 0.8;
+}
+
+/* Profile Inner Glow on Hover */
+.profile-glow:hover::before {
+    filter: blur(15px);
+    opacity: 1;
+}
+
+@keyframes spinGlow {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Fade in Scroll Animations */
+.reveal-fade {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.8s ease-out;
+}
+
+.reveal-up {
+    opacity: 0;
+    transform: translateY(50px);
+    transition: all 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.reveal-fade.active,
+.reveal-up.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Particles Background */
+#particles-js {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background-color: #030014;
+    background-image: url("");
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: 50% 50%;
+}

@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Samprity Tarafdar | Portfolio</title>
+    <!-- Fonts: Space Grotesk for headings, Inter for body -->
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Tailwind Config for Dark Tech Theme -->
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        darkBg: '#030014',
+                        glassBg: 'rgba(3, 0, 20, 0.4)',
+                        glassBorder: 'rgba(255, 255, 255, 0.05)',
+                        neonCyan: '#00f2fe',
+                        neonPurple: '#e026ff',
+                        textMuted: '#ccd6f6',
+                        textDark: '#8892b0'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Space Grotesk', 'sans-serif'],
+                        mono: ['Fira Code', 'monospace'],
+                    },
+                    animation: {
+                        'blink': 'blink 1s step-end infinite',
+                    },
+                    keyframes: {
+                        blink: {
+                            '0%, 100%': { opacity: '1' },
+                            '50%': { opacity: '0' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Particles.js API for animated background -->
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.8.0/vanilla-tilt.min.js"></script>
+</head>
+<body class="bg-darkBg text-textMuted font-sans antialiased overflow-x-hidden selection:bg-neonCyan selection:text-black relative">
+    
+    <!-- Particles Area -->
+    <div id="particles-js" class="fixed inset-0 z-0 pointer-events-none opacity-40"></div>
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 top-0 transition-all duration-300 glass-nav border-b border-glassBorder p-4 px-6 md:px-12 backdrop-blur-xl bg-darkBg/60">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <!-- ST Logo with purple dot -->
+            <a href="#home" class="text-3xl font-bold font-display tracking-tight text-white flex items-end">
+                ST<span class="text-neonPurple leading-[1] text-4xl">.</span>
+            </a>
+            
+            <!-- Desktop Links -->
+            <div class="hidden md:flex space-x-10 text-sm font-semibold tracking-wide h-full items-center">
+                <a href="#home" class="nav-link text-white hover:text-neonCyan transition-colors">Home</a>
+                <a href="#about" class="nav-link text-gray-300 hover:text-neonCyan transition-colors">About</a>
+                <a href="#education" class="nav-link text-gray-300 hover:text-neonCyan transition-colors">Education</a>
+                <a href="#skills" class="nav-link text-gray-300 hover:text-neonCyan transition-colors">Skills</a>
+                <a href="#projects" class="nav-link text-gray-300 hover:text-neonCyan transition-colors">Projects</a>
+                <a href="#certifications" class="nav-link text-gray-300 hover:text-neonCyan transition-colors">Certs & More</a>
+                <a href="#contact" class="nav-link text-gray-300 hover:text-neonCyan transition-colors">Contact</a>
+            </div>
+            
+            <button id="mobileMenuBtn" class="md:hidden text-gray-300 hover:text-white text-2xl z-50">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu Overlay -->
+    <div id="mobileMenu" class="fixed inset-0 bg-darkBg/95 backdrop-blur-2xl z-40 transform translate-x-full transition-transform duration-500 flex flex-col justify-center items-center space-y-10">
+        <a href="#home" class="mobile-link text-3xl font-display font-bold text-white hover:text-neonCyan">Home</a>
+        <a href="#about" class="mobile-link text-3xl font-display font-bold text-white hover:text-neonCyan">About</a>
+        <a href="#education" class="mobile-link text-3xl font-display font-bold text-white hover:text-neonCyan">Education</a>
+        <a href="#skills" class="mobile-link text-3xl font-display font-bold text-white hover:text-neonCyan">Skills</a>
+        <a href="#projects" class="mobile-link text-3xl font-display font-bold text-white hover:text-neonCyan">Projects</a>
+        <a href="#contact" class="mobile-link text-3xl font-display font-bold text-white hover:text-neonCyan">Contact</a>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <main class="relative z-10 w-full">
+        
+        <!-- 1. HERO SECTION -->
+        <section id="home" class="min-h-screen flex flex-col justify-center items-center md:items-start pt-28 pb-12 w-full max-w-7xl mx-auto px-6 lg:px-12 relative overflow-hidden reveal-fade">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-8 items-center w-full mt-10 lg:mt-0">
+                
+                <!-- Left Details -->
+                <div class="order-2 lg:order-1 flex flex-col items-center lg:items-start text-center lg:text-left space-y-5">
+                    <h1 class="text-6xl md:text-8xl font-bold font-display text-white tracking-tighter w-full">
+                        Samprity
+                    </h1>
+                    <h2 class="text-2xl md:text-4xl font-display font-bold text-textDark tracking-tight mt-1 flex flex-wrap justify-center lg:justify-start">
+                        <span class="text-white mr-3">Cybersecurity Enthusiast </span> 
+                        <span class="text-neonPurple hidden md:inline"> |</span>
+                    </h2>
+                    <h3 class="text-xl md:text-3xl font-display font-semibold text-textDark w-full">
+                        B.Tech CSE Student
+                    </h3>
+                    
+                    <!-- Typing Box -->
+                    <div class="mt-8 mb-4 border border-glassBorder bg-[#050510] py-4 px-6 rounded-lg font-mono text-lg flex items-center shadow-lg w-full max-w-sm justify-center lg:justify-start">
+                        <span class="text-white" id="typed-text"></span><span class="text-neonCyan animate-blink font-bold ml-1">|</span>
+                    </div>
+
+                    <!-- CTA Buttons -->
+                    <div class="flex flex-col sm:flex-row gap-6 mt-8 w-full justify-center lg:justify-start">
+                        <!-- View Projects: Cyan Outline -->
+                        <a href="#projects" class="btn-cyan group relative px-8 py-3 rounded-md font-medium text-white font-sans overflow-hidden border border-neonCyan flex items-center justify-center gap-3 w-full sm:w-auto">
+                            <span class="relative z-10 font-bold text-neonCyan group-hover:text-black transition-colors duration-300">
+                                <i class="fas fa-terminal"></i> View Projects
+                            </span>
+                            <div class="absolute inset-0 bg-neonCyan origin-left transform scale-x-0 group-hover:scale-x-100 transition-transform duration-300 z-0"></div>
+                        </a>
+                        
+                        <!-- Download Resume: Purple Outline -->
+                        <a href="#" class="btn-purple group relative px-8 py-3 rounded-md font-medium text-white font-sans overflow-hidden border border-neonPurple flex items-center justify-center gap-3 w-full sm:w-auto">
+                            <span class="relative z-10 font-bold text-neonPurple group-hover:text-white transition-colors duration-300 flex items-center gap-2">
+                                <i class="fas fa-download"></i> Download Resume
+                            </span>
+                            <div class="absolute inset-0 bg-neonPurple origin-left transform scale-x-0 group-hover:scale-x-100 transition-transform duration-300 z-0"></div>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Right Profile Image (Dual Tone Glow) -->
+                <div class="order-1 lg:order-2 flex justify-center lg:justify-end items-center mb-10 lg:mb-0 relative">
+                    <div class="profile-glow relative w-[300px] h-[300px] sm:w-[350px] sm:h-[350px] lg:w-[450px] lg:h-[450px] rounded-full z-10 p-2">
+                        <!-- Profile Image -->
+                        <img src="profile.jpg" alt="Samprity Tarafdar" class="w-full h-full object-cover rounded-full z-20 relative bg-darkBg border-2 border-darkBg">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Down Arrow Animation -->
+            <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce cursor-pointer">
+                <a href="#about"><i class="fas fa-chevron-down text-2xl text-neonCyan"></i></a>
+            </div>
+        </section>
+
+        <!-- 2. ABOUT ME & QUALITIES -->
+        <section id="about" class="py-24 max-w-7xl mx-auto px-6 lg:px-12 reveal-up">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-display font-bold text-white">About <span class="text-neonCyan">Me</span></h2>
+                <div class="h-1 w-24 bg-gradient-to-r from-neonCyan to-neonPurple mx-auto mt-4 rounded-full"></div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                <!-- Bio Box -->
+                <div class="glass-container p-8 md:p-10 rounded-2xl border border-glassBorder hover:border-neonCyan/30 transition-colors duration-300 h-full flex flex-col justify-center">
+                    <h3 class="text-2xl font-display font-bold text-white mb-6">Who am I?</h3>
+                    <p class="text-textMuted leading-relaxed text-lg pb-4">
+                        A passionate Computer Science student highly fascinated by the world of <span class="text-neonCyan font-medium">Artificial Intelligence</span> and <span class="text-neonPurple font-medium">Cybersecurity</span>. I deeply enjoy building intelligent systems and finding elegant programmatic solutions to complex problems. 
+                    </p>
+                    <p class="text-textMuted leading-relaxed text-lg">
+                        Armed with a disciplined mind and rapidly adaptable nature, I thrive in collaborative environments and am constantly seeking to contribute to innovative, tech-driven projects that push the boundaries of what's possible.
+                    </p>
+                </div>
+
+                <!-- Core Qualities Grid -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 h-full">
+                    <div class="glass-container p-6 rounded-2xl border border-glassBorder flex flex-col items-center justify-center text-center group hover:-translate-y-2 transition-transform duration-300">
+                        <div class="w-16 h-16 bg-neonPurple/10 rounded-2xl flex items-center justify-center mb-4 group-hover:bg-neonPurple group-hover:shadow-[0_0_20px_#e026ff] transition-all duration-300">
+                            <i class="fas fa-brain text-3xl text-neonPurple group-hover:text-white"></i>
+                        </div>
+                        <h4 class="text-white font-bold font-display text-xl mb-2">Problem Solver</h4>
+                        <p class="text-sm text-textDark text-center">Finding analytical solutions.</p>
+                    </div>
+                    
+                    <div class="glass-container p-6 rounded-2xl border border-glassBorder flex flex-col items-center justify-center text-center group hover:-translate-y-2 transition-transform duration-300">
+                        <div class="w-16 h-16 bg-neonCyan/10 rounded-2xl flex items-center justify-center mb-4 group-hover:bg-neonCyan group-hover:shadow-[0_0_20px_#00f2fe] transition-all duration-300">
+                            <i class="fas fa-users text-3xl text-neonCyan group-hover:text-black"></i>
+                        </div>
+                        <h4 class="text-white font-bold font-display text-xl mb-2">Team Player</h4>
+                        <p class="text-sm text-textDark text-center">Collaborative & communicative.</p>
+                    </div>
+
+                    <div class="glass-container p-6 rounded-2xl border border-glassBorder flex flex-col items-center justify-center text-center group hover:-translate-y-2 transition-transform duration-300">
+                        <div class="w-16 h-16 bg-neonCyan/10 rounded-2xl flex items-center justify-center mb-4 group-hover:bg-neonCyan group-hover:shadow-[0_0_20px_#00f2fe] transition-all duration-300">
+                            <i class="fas fa-bolt text-3xl text-neonCyan group-hover:text-black"></i>
+                        </div>
+                        <h4 class="text-white font-bold font-display text-xl mb-2">Adaptable</h4>
+                        <p class="text-sm text-textDark text-center">Quick to master new tech.</p>
+                    </div>
+
+                    <div class="glass-container p-6 rounded-2xl border border-glassBorder flex flex-col items-center justify-center text-center group hover:-translate-y-2 transition-transform duration-300">
+                        <div class="w-16 h-16 bg-neonPurple/10 rounded-2xl flex items-center justify-center mb-4 group-hover:bg-neonPurple group-hover:shadow-[0_0_20px_#e026ff] transition-all duration-300">
+                            <i class="fas fa-crosshairs text-3xl text-neonPurple group-hover:text-white"></i>
+                        </div>
+                        <h4 class="text-white font-bold font-display text-xl mb-2">Disciplined</h4>
+                        <p class="text-sm text-textDark text-center">Focused on delivery.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. EDUCATION TIMELINE -->
+        <section id="education" class="py-24 bg-black/40 border-y border-glassBorder relative">
+            <div class="max-w-4xl mx-auto px-6 reveal-up">
+                <div class="text-center mb-16">
+                    <h2 class="text-4xl md:text-5xl font-display font-bold text-white">My <span class="text-neonPurple">Education</span></h2>
+                    <div class="h-1 w-24 bg-gradient-to-r from-neonCyan to-neonPurple mx-auto mt-4 rounded-full"></div>
+                </div>
+
+                <!-- Timeline Container -->
+                <div class="relative wrap overflow-hidden p-4 h-full">
+                    <!-- Gradient Line -->
+                    <div class="absolute border-opacity-20 border-white h-full border-l-2 left-6 md:left-1/2 transform md:-translate-x-1/2 gradient-timeline"></div>
+                    
+                    <!-- Item 1 -->
+                    <div class="mb-12 flex justify-between items-center w-full right-timeline">
+                        <div class="order-1 hidden md:block md:w-5/12"></div>
+                        <div class="z-20 flex items-center order-1 w-10 h-10 shadow-xl rounded-full bg-darkBg border-[3px] border-neonCyan absolute left-1 md:left-1/2 transform md:-translate-x-1/2 mt-2"></div>
+                        <div class="order-1 glass-container border border-glassBorder hover:border-neonCyan transition-all duration-300 rounded-2xl w-full md:w-5/12 pl-16 md:pl-8 py-6 pr-6 md:px-6 relative text-left glow-card">
+                            <span class="text-neonCyan font-mono text-sm uppercase tracking-wider block mb-2 font-bold">Present</span>
+                            <h3 class="font-display font-bold text-white text-2xl mb-1">B.Tech CSE</h3>
+                            <p class="text-neonPurple text-lg font-medium mb-4">Lovely Professional University</p>
+                            <span class="inline-block py-1.5 px-4 bg-neonCyan/10 border border-neonCyan rounded-full text-neonCyan text-sm font-mono font-bold">CGPA: 6.7</span>
+                        </div>
+                    </div>
+
+                    <!-- Item 2 -->
+                    <div class="mb-12 flex justify-between items-center w-full flex-row-reverse left-timeline">
+                        <div class="order-1 hidden md:block md:w-5/12"></div>
+                        <div class="z-20 flex items-center order-1 w-10 h-10 shadow-xl rounded-full bg-darkBg border-[3px] border-neonPurple absolute left-1 md:left-1/2 transform md:-translate-x-1/2 mt-2"></div>
+                        <div class="order-1 glass-container border border-glassBorder hover:border-neonPurple transition-all duration-300 rounded-2xl w-full md:w-5/12 pl-16 md:pr-8 py-6 pr-6 md:px-6 relative text-left glow-card">
+                            <span class="text-neonPurple font-mono text-sm uppercase tracking-wider block mb-2 font-bold">Pre-University</span>
+                            <h3 class="font-display font-bold text-white text-2xl mb-1">Intermediate</h3>
+                            <p class="text-neonCyan text-lg font-medium mb-4">Delhi Public School Siliguri</p>
+                            <span class="inline-block py-1.5 px-4 bg-neonPurple/10 border border-neonPurple rounded-full text-neonPurple text-sm font-mono font-bold">Score: 79%</span>
+                        </div>
+                    </div>
+
+                    <!-- Item 3 -->
+                    <div class="flex justify-between items-center w-full right-timeline">
+                        <div class="order-1 hidden md:block md:w-5/12"></div>
+                        <div class="z-20 flex items-center order-1 w-10 h-10 shadow-xl rounded-full bg-darkBg border-[3px] border-textDark absolute left-1 md:left-1/2 transform md:-translate-x-1/2 mt-2"></div>
+                        <div class="order-1 glass-container border border-glassBorder hover:border-gray-500 transition-all duration-300 rounded-2xl w-full md:w-5/12 pl-16 md:pl-8 py-6 pr-6 md:px-6 relative text-left glow-card">
+                            <span class="text-textDark font-mono text-sm uppercase tracking-wider block mb-2 font-bold">High School</span>
+                            <h3 class="font-display font-bold text-white text-2xl mb-1">Matriculation</h3>
+                            <p class="text-gray-300 text-lg font-medium mb-4">Delhi Public School Siliguri</p>
+                            <span class="inline-block py-1.5 px-4 bg-gray-500/10 border border-gray-500 rounded-full text-gray-300 text-sm font-mono font-bold">Score: 86%</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. SKILLS / TECHNICAL ARSENAL -->
+        <section id="skills" class="py-24 max-w-7xl mx-auto px-6 lg:px-12 reveal-up">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-display font-bold text-white">Technical <span class="text-neonCyan">Arsenal</span></h2>
+                <div class="h-1 w-24 bg-gradient-to-r from-neonCyan to-neonPurple mx-auto mt-4 rounded-full"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Group 1 -->
+                <div class="glass-container border border-glassBorder p-8 rounded-2xl glow-card hover:border-neonCyan transition-colors">
+                    <h3 class="text-2xl font-display font-bold text-white mb-6 border-b border-glassBorder pb-4"><i class="fas fa-code text-neonCyan mr-3"></i>Languages</h3>
+                    <div class="space-y-4">
+                        <div class="flex items-center gap-4 bg-[#0a0f1d] p-3 rounded-lg border border-glassBorder">
+                            <i class="fab fa-cuttlefish text-2xl text-blue-500 w-8 text-center"></i>
+                            <span class="font-mono text-white text-lg">C++</span>
+                        </div>
+                        <div class="flex items-center gap-4 bg-[#0a0f1d] p-3 rounded-lg border border-glassBorder">
+                            <i class="fab fa-python text-2xl text-yellow-500 w-8 text-center"></i>
+                            <span class="font-mono text-white text-lg">Python</span>
+                        </div>
+                        <div class="flex items-center gap-4 bg-[#0a0f1d] p-3 rounded-lg border border-glassBorder">
+                            <i class="fab fa-js text-2xl text-yellow-400 w-8 text-center"></i>
+                            <span class="font-mono text-white text-lg">JavaScript</span>
+                        </div>
+                        <div class="flex items-center gap-4 bg-[#0a0f1d] p-3 rounded-lg border border-glassBorder">
+                            <i class="fab fa-java text-2xl text-red-500 w-8 text-center"></i>
+                            <span class="font-mono text-white text-lg">Java & C</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Group 2 -->
+                <div class="glass-container border border-glassBorder p-8 rounded-2xl glow-card hover:border-neonPurple transition-colors">
+                    <h3 class="text-2xl font-display font-bold text-white mb-6 border-b border-glassBorder pb-4"><i class="fas fa-layer-group text-neonPurple mr-3"></i>Frameworks</h3>
+                    <div class="space-y-4">
+                        <div class="flex items-center gap-4 bg-[#0a0f1d] p-3 rounded-lg border border-glassBorder">
+                            <i class="fab fa-html5 text-2xl text-orange-500 w-8 text-center"></i>
+                            <span class="font-mono text-white text-lg">HTML5</span>
+                        </div>
+                        <div class="flex items-center gap-4 bg-[#0a0f1d] p-3 rounded-lg border border-glassBorder">
+                            <i class="fab fa-css3-alt text-2xl text-blue-400 w-8 text-center"></i>
+                            <span class="font-mono text-white text-lg">CSS3</span>
+                        </div>
+                        <div class="flex items-center gap-4 bg-[#0a0f1d] p-3 rounded-lg border border-glassBorder">
+                            <i class="fab fa-node-js text-2xl text-green-500 w-8 text-center"></i>
+                            <span class="font-mono text-white text-lg">Node.js</span>
+                        </div>
+                        <div class="flex items-center gap-4 bg-[#0a0f1d] p-3 rounded-lg border border-glassBorder">
+                            <i class="fas fa-paint-brush text-2xl text-teal-400 w-8 text-center"></i>
+                            <span class="font-mono text-white text-lg">Tailwind CSS</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Group 3 -->
+                <div class="glass-container border border-glassBorder p-8 rounded-2xl glow-card hover:border-white transition-colors">
+                    <h3 class="text-2xl font-display font-bold text-white mb-6 border-b border-glassBorder pb-4"><i class="fas fa-terminal text-gray-300 mr-3"></i>Tools & OS</h3>
+                    <div class="space-y-4">
+                        <div class="flex items-center gap-4 bg-[#0a0f1d] p-3 rounded-lg border border-glassBorder">
+                            <i class="fas fa-database text-2xl text-blue-300 w-8 text-center"></i>
+                            <span class="font-mono text-white text-lg">MySQL</span>
+                        </div>
+                        <div class="flex items-center gap-4 bg-[#0a0f1d] p-3 rounded-lg border border-glassBorder">
+                            <i class="fab fa-linux text-2xl text-yellow-200 w-8 text-center"></i>
+                            <span class="font-mono text-white text-lg">Linux Distros</span>
+                        </div>
+                        <div class="flex items-center gap-4 bg-[#0a0f1d] p-3 rounded-lg border border-glassBorder border-l-4 border-l-neonPurple">
+                            <i class="fas fa-dragon text-2xl text-neonPurple w-8 text-center"></i>
+                            <span class="font-mono text-white text-lg">Kali OS</span>
+                        </div>
+                        <div class="flex items-center gap-4 bg-[#0a0f1d] p-3 rounded-lg border border-glassBorder">
+                            <i class="fab fa-git-alt text-2xl text-red-500 w-8 text-center"></i>
+                            <span class="font-mono text-white text-lg">Git</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. PROJECTS GRID -->
+        <section id="projects" class="py-24 max-w-7xl mx-auto px-6 lg:px-12 reveal-up">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-display font-bold text-white"><span class="text-neonCyan">Deployed</span> Projects</h2>
+                <div class="h-1 w-24 bg-gradient-to-r from-neonCyan to-neonPurple mx-auto mt-4 rounded-full"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Project 1 -->
+                <div class="tilt-card glass-container rounded-xl border border-glassBorder overflow-hidden group">
+                    <div class="relative h-48 w-full bg-[#0a0a14] border-b border-glassBorder flex items-center justify-center overflow-hidden">
+                        <i class="fas fa-calendar-check text-7xl text-neonCyan/30 group-hover:scale-110 group-hover:text-neonCyan transition-all duration-500"></i>
+                        <div class="absolute inset-0 bg-gradient-to-t from-darkBg to-transparent z-10"></div>
+                        <!-- Glow overlay -->
+                        <div class="absolute top-0 right-0 w-32 h-32 bg-neonCyan/20 blur-[50px] rounded-full group-hover:bg-neonCyan/40 transition-all duration-500"></div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-2xl font-bold font-display text-white mb-2 group-hover:text-neonCyan transition-colors">Jobsch</h3>
+                        <p class="text-neonCyan text-sm font-mono mb-4">Job Scheduling Portal</p>
+                        <p class="text-textMuted text-sm leading-relaxed mb-6 line-clamp-3">A robust web platform designed to streamline and automate job scheduling processes. Built to handle complex scheduling constraints with an intuitive user interface.</p>
+                        
+                        <div class="flex flex-wrap gap-2 mb-8">
+                            <span class="px-3 py-1 bg-darkBg border border-glassBorder text-white text-xs font-mono rounded-full">HTML/CSS</span>
+                            <span class="px-3 py-1 bg-darkBg border border-glassBorder text-white text-xs font-mono rounded-full">JS</span>
+                            <span class="px-3 py-1 bg-darkBg border border-glassBorder text-white text-xs font-mono rounded-full">MySQL</span>
+                        </div>
+                        
+                        <div class="flex items-center gap-4 mt-auto border-t border-glassBorder pt-4">
+                            <a href="#" class="text-white hover:text-neonCyan font-medium flex items-center gap-2 transition-colors"><i class="fab fa-github"></i> GitHub</a>
+                            <a href="#" class="text-white hover:text-neonPurple font-medium flex items-center gap-2 transition-colors"><i class="fas fa-external-link-alt"></i> Live View</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 2 -->
+                <div class="tilt-card glass-container rounded-xl border border-glassBorder overflow-hidden group">
+                    <div class="relative h-48 w-full bg-[#0a0a14] border-b border-glassBorder flex items-center justify-center overflow-hidden">
+                        <i class="fas fa-dumbbell text-7xl text-neonPurple/30 group-hover:scale-110 group-hover:text-neonPurple transition-all duration-500"></i>
+                        <div class="absolute inset-0 bg-gradient-to-t from-darkBg to-transparent z-10"></div>
+                        <!-- Glow overlay -->
+                        <div class="absolute top-0 right-0 w-32 h-32 bg-neonPurple/20 blur-[50px] rounded-full group-hover:bg-neonPurple/40 transition-all duration-500"></div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-2xl font-bold font-display text-white mb-2 group-hover:text-neonPurple transition-colors">AiFit</h3>
+                        <p class="text-neonPurple text-sm font-mono mb-4">AI Fitness Application</p>
+                        <p class="text-textMuted text-sm leading-relaxed mb-6 line-clamp-3">An intelligent fitness tracking application utilizing AI to provide personalized workout recommendations and analyze user motion form for correct exercise execution.</p>
+                        
+                        <div class="flex flex-wrap gap-2 mb-8">
+                            <span class="px-3 py-1 bg-darkBg border border-glassBorder text-white text-xs font-mono rounded-full">Python</span>
+                            <span class="px-3 py-1 bg-darkBg border border-glassBorder text-white text-xs font-mono rounded-full">OpenCV</span>
+                            <span class="px-3 py-1 bg-darkBg border border-glassBorder text-white text-xs font-mono rounded-full">AI Models</span>
+                        </div>
+                        
+                        <div class="flex items-center gap-4 mt-auto border-t border-glassBorder pt-4">
+                            <a href="#" class="text-white hover:text-neonPurple font-medium flex items-center gap-2 transition-colors"><i class="fab fa-github"></i> GitHub</a>
+                            <a href="#" class="text-white hover:text-neonCyan font-medium flex items-center gap-2 transition-colors"><i class="fas fa-external-link-alt"></i> Live View</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. CERTIFICATIONS & ACHIEVEMENTS -->
+        <section id="certifications" class="py-24 bg-black/40 border-y border-glassBorder relative">
+            <div class="max-w-7xl mx-auto px-6 lg:px-12 reveal-up">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-16">
+                    <!-- Certifications -->
+                    <div>
+                        <h2 class="text-3xl font-display font-bold text-white mb-8 border-b-2 border-neonCyan inline-block pb-2">Certifications</h2>
+                        <div class="space-y-4">
+                            <a href="https://drive.google.com/drive/u/0/folders/1214mAw74xgVQ8RHkLwuI3hxzf23-snox" target="_blank" class="block glass-container p-6 rounded-xl border border-glassBorder hover:border-neonCyan transition-all group glow-card">
+                                <div class="flex items-center gap-5">
+                                    <div class="w-12 h-12 rounded-lg bg-[#0a0a14] border border-glassBorder flex items-center justify-center mt-1 group-hover:-translate-y-1 transition-transform">
+                                        <i class="fas fa-brain text-2xl text-neonCyan"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-bold text-white font-display text-xl group-hover:text-neonCyan transition-colors">Generative AI <i class="fas fa-external-link-alt text-xs ml-2 text-gray-500"></i></h4>
+                                        <p class="text-sm text-textMuted mt-1 font-mono">Foundations and practical applications.</p>
+                                    </div>
+                                </div>
+                            </a>
+                            <a href="https://drive.google.com/drive/u/0/folders/1214mAw74xgVQ8RHkLwuI3hxzf23-snox" target="_blank" class="block glass-container p-6 rounded-xl border border-glassBorder hover:border-neonPurple transition-all group glow-card">
+                                <div class="flex items-center gap-5">
+                                    <div class="w-12 h-12 rounded-lg bg-[#0a0a14] border border-glassBorder flex items-center justify-center mt-1 group-hover:-translate-y-1 transition-transform">
+                                        <i class="fas fa-robot text-2xl text-neonPurple"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-bold text-white font-display text-xl group-hover:text-neonPurple transition-colors">ChatGPT Prompt Engineering <i class="fas fa-external-link-alt text-xs ml-2 text-gray-500"></i></h4>
+                                        <p class="text-sm text-textMuted mt-1 font-mono">Advanced model optimization.</p>
+                                    </div>
+                                </div>
+                            </a>
+                            <a href="https://drive.google.com/drive/u/0/folders/1214mAw74xgVQ8RHkLwuI3hxzf23-snox" target="_blank" class="block glass-container p-6 rounded-xl border border-glassBorder hover:border-white transition-all group glow-card">
+                                <div class="flex items-center gap-5">
+                                    <div class="w-12 h-12 rounded-lg bg-[#0a0a14] border border-glassBorder flex items-center justify-center mt-1 group-hover:-translate-y-1 transition-transform">
+                                        <i class="fas fa-university text-2xl text-white"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-bold text-white font-display text-xl group-hover:text-gray-300 transition-colors">NPTEL Certification <i class="fas fa-external-link-alt text-xs ml-2 text-gray-500"></i></h4>
+                                        <p class="text-sm text-textMuted mt-1 font-mono">Higher education skill certification.</p>
+                                    </div>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Achievements -->
+                    <div>
+                        <h2 class="text-3xl font-display font-bold text-white mb-8 border-b-2 border-neonPurple inline-block pb-2">Achievements</h2>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2 gap-6">
+                            
+                            <div class="glass-container p-8 rounded-xl border border-neonCyan/30 flex flex-col items-center text-center justify-center glow-card relative overflow-hidden group">
+                                <div class="absolute -right-6 -top-6 w-24 h-24 bg-neonCyan/20 blur-2xl rounded-full"></div>
+                                <i class="fas fa-code mb-4 text-4xl text-neonCyan block group-hover:scale-110 transition-transform"></i>
+                                <h4 class="text-4xl font-bold font-display text-white mb-2">150+</h4>
+                                <p class="text-sm text-textMuted font-mono">C++ Problems Solved on LeetCode & Code Tantra.</p>
+                            </div>
+                            
+                            <div class="glass-container p-8 rounded-xl border border-neonPurple/30 flex flex-col items-center text-center justify-center glow-card relative overflow-hidden group">
+                                <div class="absolute -left-6 -bottom-6 w-24 h-24 bg-neonPurple/20 blur-2xl rounded-full"></div>
+                                <i class="fas fa-medal mb-4 text-4xl text-neonPurple block group-hover:scale-110 transition-transform"></i>
+                                <h4 class="text-2xl font-bold font-display text-white mb-2 leading-tight">Infosys<br>Springboard</h4>
+                                <p class="text-sm text-textMuted font-mono mt-2">Earned Completion Badge.</p>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. CONTACT -->
+        <section id="contact" class="py-24 max-w-7xl mx-auto px-6 lg:px-12 reveal-up">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-display font-bold text-white">Get in <span class="text-neonCyan">Touch</span></h2>
+                <div class="h-1 w-24 bg-gradient-to-r from-neonCyan to-neonPurple mx-auto mt-4 rounded-full"></div>
+            </div>
+
+            <div class="glass-container border border-glassBorder rounded-2xl p-8 lg:p-12 relative overflow-hidden glow-card">
+                <div class="absolute top-0 right-0 w-96 h-96 bg-neonCyan/10 blur-[100px] rounded-full z-0 pointer-events-none"></div>
+                
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 relative z-10">
+                    <div>
+                        <h3 class="text-3xl font-display font-bold text-white mb-4">Let's Connect</h3>
+                        <p class="text-textMuted text-lg mb-10 leading-relaxed">I'm actively looking for opportunities in AI and Cybersecurity development. Whether you have a question or just want to say hi, my inbox is always open. Let's build something amazing!</p>
+                        
+                        <div class="space-y-6">
+                            <a href="mailto:samptaf19@gmail.com" class="flex items-center gap-6 group w-max">
+                                <div class="w-14 h-14 rounded-xl bg-darkBg border border-glassBorder flex flex-col items-center justify-center text-neonCyan group-hover:bg-neonCyan group-hover:border-neonCyan transition-all duration-300">
+                                    <i class="fas fa-envelope text-2xl group-hover:text-black"></i>
+                                </div>
+                                <div class="flex flex-col">
+                                    <span class="text-sm text-textDark font-mono mb-1">Email Me At</span>
+                                    <span class="text-white font-bold group-hover:text-neonCyan transition-colors text-lg tracking-wide">samptaf19@gmail.com</span>
+                                </div>
+                            </a>
+                            
+                            <a href="tel:+918145428826" class="flex items-center gap-6 group w-max">
+                                <div class="w-14 h-14 rounded-xl bg-darkBg border border-glassBorder flex flex-col items-center justify-center text-neonPurple group-hover:bg-neonPurple group-hover:border-neonPurple transition-all duration-300">
+                                    <i class="fas fa-phone text-2xl group-hover:text-white"></i>
+                                </div>
+                                <div class="flex flex-col">
+                                    <span class="text-sm text-textDark font-mono mb-1">Call Me At</span>
+                                    <span class="text-white font-bold group-hover:text-neonPurple transition-colors text-lg tracking-wide">+91 81454 28826</span>
+                                </div>
+                            </a>
+                        </div>
+                        
+                        <div class="flex gap-4 mt-12">
+                            <a href="#" class="w-12 h-12 flex items-center justify-center rounded-lg bg-[#0a0f1d] border border-glassBorder text-white hover:bg-neonCyan hover:text-black hover:border-neonCyan transition-all text-xl"><i class="fab fa-github"></i></a>
+                            <a href="#" class="w-12 h-12 flex items-center justify-center rounded-lg bg-[#0a0f1d] border border-glassBorder text-white hover:bg-[#0077b5] hover:border-[#0077b5] transition-all text-xl"><i class="fab fa-linkedin-in"></i></a>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <form action="https://formspree.io/f/moqqaqoo" method="POST" class="bg-[#0a0a14] border border-glassBorder p-8 rounded-xl shadow-2xl">
+                            <h4 class="text-2xl font-display font-bold text-white mb-6">Send Me a Message</h4>
+                            <div class="space-y-5">
+                                <div>
+                                    <label class="block text-sm font-mono text-textDark mb-2" for="name">Your Name</label>
+                                    <input type="text" id="name" name="name" required class="w-full bg-darkBg border border-glassBorder rounded-md px-4 py-3 text-white focus:outline-none focus:border-neonCyan focus:shadow-[0_0_10px_rgba(0,242,254,0.3)] transition-all font-sans">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-mono text-textDark mb-2" for="email">Your Email</label>
+                                    <input type="email" id="email" name="email" required class="w-full bg-darkBg border border-glassBorder rounded-md px-4 py-3 text-white focus:outline-none focus:border-neonCyan focus:shadow-[0_0_10px_rgba(0,242,254,0.3)] transition-all font-sans">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-mono text-textDark mb-2" for="message">Message</label>
+                                    <textarea id="message" name="message" rows="4" required class="w-full bg-darkBg border border-glassBorder rounded-md px-4 py-3 text-white focus:outline-none focus:border-neonPurple focus:shadow-[0_0_10px_rgba(224,38,255,0.3)] transition-all font-sans resize-none"></textarea>
+                                </div>
+                                <button type="submit" class="w-full bg-neonCyan text-black font-bold font-display text-lg py-4 rounded-md mt-4 hover:shadow-[0_0_20px_rgba(0,242,254,0.5)] transition-all flex justify-center items-center gap-2">
+                                    Execute <i class="fas fa-paper-plane text-sm"></i>
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-glassBorder py-10 mt-10 relative z-10 bg-black/60">
+        <div class="max-w-7xl mx-auto px-6 text-center">
+            <h2 class="text-3xl font-display font-bold text-white mb-4">ST<span class="text-neonPurple">.</span></h2>
+            <p class="text-textDark font-mono text-sm">Designed & Built by Samprity Tarafdar</p>
+            <p class="text-xs text-[#5a6580] mt-4 tracking-wider">© 2024 PORTFOLIO INC. ALL RIGHTS RESERVED.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
